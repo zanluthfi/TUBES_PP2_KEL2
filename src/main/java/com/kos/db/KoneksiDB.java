@@ -7,6 +7,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.Properties;
 
+/** Koneksi JDBC ke Supabase (PostgreSQL) via Session pooler. Kredensial dibaca dari db.properties. */
 public class KoneksiDB {
     private static final Properties PROPS = new Properties();
 
@@ -31,7 +32,7 @@ public class KoneksiDB {
     /** Test koneksi: jalankan main() ini. */
     public static void main(String[] args) {
         try (Connection c = getConnection()) {
-            System.out.println("Koneksi sukses: " + c.getCatalog());
+            System.out.println("Koneksi sukses: " + c.getCatalog() + " (PostgreSQL " + c.getMetaData().getDatabaseProductVersion() + ")");
         } catch (SQLException e) {
             System.err.println("Koneksi GAGAL: " + e.getMessage());
         }

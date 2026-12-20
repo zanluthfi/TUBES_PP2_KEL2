@@ -1,4 +1,8 @@
-# Salin file ini menjadi db.properties di laptop masing-masing (db.properties di-ignore Git)
-db.url=jdbc:mysql://localhost:3306/db_manajemen_kos?useSSL=false&serverTimezone=Asia/Jakarta&allowPublicKeyRetrieval=true
-db.user=root
-db.password=
+# Salin file ini menjadi db.properties di laptop masing-masing (db.properties di-ignore Git, JANGAN di-commit!)
+# Ambil nilainya dari Supabase: tombol "Connect" -> tab "Session pooler" (IPv4 compatible, port 5432).
+#   host   : aws-0-<region>.pooler.supabase.com
+#   user   : postgres.<PROJECT_REF>        (bukan sekadar "postgres")
+#   password: password database yang dibuat saat membuat project
+db.url=jdbc:postgresql://aws-0-REGION.pooler.supabase.com:5432/postgres?sslmode=require
+db.user=postgres.PROJECT_REF
+db.password=GANTI_PASSWORD_DATABASE
