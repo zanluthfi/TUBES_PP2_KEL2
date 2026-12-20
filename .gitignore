@@ -1,0 +1,8 @@
+target/
+src/main/resources/db.properties
+uploads/*
+!uploads/.gitkeep
+.idea/
+*.iml
+nbproject/private/
+.vscode/
