@@ -1,0 +1,3 @@
+db.url=jdbc:mysql://localhost:3306/db_manajemen_kos
+db.user=root
+db.password=
