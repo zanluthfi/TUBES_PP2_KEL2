@@ -1,8 +1,13 @@
+bin/
+build/
+dist/
+out/
 target/
-src/main/resources/db.properties
+config/db.properties
 uploads/*
 !uploads/.gitkeep
+.vscode/*
+!.vscode/settings.json
 .idea/
 *.iml
 nbproject/private/
-.vscode/
