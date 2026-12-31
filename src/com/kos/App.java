@@ -1,11 +1,14 @@
 package com.kos;
 
-import com.kos.db.KoneksiDB;
-import javax.swing.JOptionPane;
-import javax.swing.SwingUtilities;
 import java.sql.Connection;
 
+import javax.swing.JOptionPane;
+import javax.swing.SwingUtilities;
+
+import com.kos.db.KoneksiDB;
+
 public class App {
+
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
             try (Connection c = KoneksiDB.getConnection()) {
