@@ -92,10 +92,10 @@ public class DashboardPenyewa extends BaseDashboardFrame {
         panelMenu.add(btnBerhentiSewa);
         panelMenu.add(btnRefresh);
 
-        // === AKTIFKAN DI TAHAP 2 (ubah false -> true) ===
-        btnBayar.setEnabled(false);
-        // === AKTIFKAN DI TAHAP 3 (ubah false -> true) ===
-        btnKeluhan.setEnabled(false);
+        // === AKTIFKAN DI TAHAP 2 (ubah false -> true) DONE ===
+        btnBayar.setEnabled(true);
+        // === AKTIFKAN DI TAHAP 3 (ubah false -> true) DONE BANG===
+        btnKeluhan.setEnabled(true);
         btnBerhentiSewa.setEnabled(false);
 
         panelUtama.add(panelStatus, BorderLayout.NORTH);
@@ -106,10 +106,10 @@ public class DashboardPenyewa extends BaseDashboardFrame {
     private void pasangAksi() {
         btnCariKamar.addActionListener(e -> bukaDanAutoRefresh(new CariKamarFrame()));
         btnAjukanSewa.addActionListener(e -> bukaDanAutoRefresh(new AjukanSewaFrame()));
-        // === AKTIFKAN DI TAHAP 2 (hapus tanda //) ===
-        // btnBayar.addActionListener(e -> bukaDanAutoRefresh(new BayarFrame()));
-        // === AKTIFKAN DI TAHAP 3 (hapus tanda //) ===
-        // btnKeluhan.addActionListener(e -> bukaDanAutoRefresh(new KeluhanFrame()));
+        // === AKTIFKAN DI TAHAP 2 (hapus tanda //) mas alvis, DONE===
+        btnBayar.addActionListener(e -> bukaDanAutoRefresh(new BayarFrame()));
+        // === AKTIFKAN DI TAHAP 3 (hapus tanda //) DONGBANGG===
+        btnKeluhan.addActionListener(e -> bukaDanAutoRefresh(new KeluhanFrame()));
         btnBerhentiSewa.addActionListener(e -> prosesAjukanBerhenti());
         btnRefresh.addActionListener(e -> muatStatus());
     }
