@@ -1,15 +1,39 @@
 package com.kos.util;
 
-/** Menyimpan user yang sedang login. */
-public class Session {
-    private static int userId;
-    private static String username;
-    private static String role; // PENYEWA | ADMIN | PENGELOLA
+import com.kos.model.User;
 
-    public static void login(int id, String uname, String r) { userId = id; username = uname; role = r; }
-    public static void logout() { userId = 0; username = null; role = null; }
-    public static boolean isLogin()  { return username != null; }
-    public static int getUserId()    { return userId; }
-    public static String getUsername(){ return username; }
-    public static String getRole()   { return role; }
+/**
+ * Menyimpan user yang sedang login.
+ */
+public class Session {
+
+    private static User user;
+
+    public static void login(User u) {
+        user = u;
+    }
+
+    public static void logout() {
+        user = null;
+    }
+
+    public static boolean isLogin() {
+        return user != null;
+    }
+
+    public static User getUser() {
+        return user;
+    }
+
+    public static int getUserId() {
+        return user == null ? 0 : user.getId();
+    }
+
+    public static String getUsername() {
+        return user == null ? null : user.getUsername();
+    }
+
+    public static String getRole() {
+        return user == null ? null : user.getRole();
+    }
 }

@@ -1,7 +1,5 @@
 package com.kos.dao;
 
-import com.kos.db.KoneksiDB;
-import com.kos.model.Sewa;
 import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.Date;
@@ -12,6 +10,9 @@ import java.sql.Timestamp;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+
+import com.kos.db.KoneksiDB;
+import com.kos.model.Sewa;
 
 public class SewaDAOImpl implements SewaDAO {
 
@@ -26,11 +27,14 @@ public class SewaDAOImpl implements SewaDAO {
                 + "ORDER BY s.created_at DESC";
 
         List<Sewa> list = new ArrayList<>();
-        try (Connection c = KoneksiDB.getConnection();
-             PreparedStatement ps = c.prepareStatement(sql)) {
-            if (filter) ps.setString(1, status);
+        try (Connection c = KoneksiDB.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
+            if (filter) {
+                ps.setString(1, status);
+            }
             try (ResultSet rs = ps.executeQuery()) {
-                while (rs.next()) list.add(mapRow(rs));
+                while (rs.next()) {
+                    list.add(mapRow(rs));
+                }
             }
         }
         return list;
@@ -40,8 +44,7 @@ public class SewaDAOImpl implements SewaDAO {
     public void ajukanSewa(Sewa s) throws SQLException {
         String sql = "INSERT INTO sewa (penyewa_id, kamar_id, tgl_masuk, durasi_bulan, status) "
                 + "VALUES (?, ?, ?, ?, 'MENGAJUKAN')";
-        try (Connection c = KoneksiDB.getConnection();
-             PreparedStatement ps = c.prepareStatement(sql)) {
+        try (Connection c = KoneksiDB.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setInt(1, s.getPenyewaId());
             ps.setInt(2, s.getKamarId());
             ps.setDate(3, Date.valueOf(s.getTglMasuk()));
@@ -56,8 +59,7 @@ public class SewaDAOImpl implements SewaDAO {
             throw new IllegalArgumentException("Alasan penolakan wajib diisi.");
         }
         String sql = "UPDATE sewa SET status = 'DITOLAK', alasan_tolak = ? WHERE id = ? AND status = 'MENGAJUKAN'";
-        try (Connection c = KoneksiDB.getConnection();
-             PreparedStatement ps = c.prepareStatement(sql)) {
+        try (Connection c = KoneksiDB.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setString(1, alasanTolak.trim());
             ps.setInt(2, sewaId);
             if (ps.executeUpdate() == 0) {
@@ -83,7 +85,9 @@ public class SewaDAOImpl implements SewaDAO {
                 try (PreparedStatement ps = c.prepareStatement(sqlCekKamar)) {
                     ps.setInt(1, kamarId);
                     try (ResultSet rs = ps.executeQuery()) {
-                        if (!rs.next()) throw new SQLException("Kamar tidak ditemukan.");
+                        if (!rs.next()) {
+                            throw new SQLException("Kamar tidak ditemukan.");
+                        }
                         if (!"KOSONG".equals(rs.getString("status"))) {
                             throw new SQLException("Kamar sudah dipesan atau terisi.");
                         }
@@ -166,8 +170,7 @@ public class SewaDAOImpl implements SewaDAO {
         }
         String sql = "UPDATE sewa SET status = 'PROSES_CHECKOUT', tgl_keluar_rencana = ? "
                 + "WHERE id = ? AND status = 'AKTIF'";
-        try (Connection c = KoneksiDB.getConnection();
-             PreparedStatement ps = c.prepareStatement(sql)) {
+        try (Connection c = KoneksiDB.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setDate(1, Date.valueOf(tglKeluarRencana));
             ps.setInt(2, sewaId);
             if (ps.executeUpdate() == 0) {
@@ -196,7 +199,7 @@ public class SewaDAOImpl implements SewaDAO {
 
     @Override
     public BigDecimal selesaiCheckoutTx(int sewaId, int kamarId, LocalDate tglKeluarAktual,
-                                        BigDecimal biayaKerusakan, String catatanCheckout) throws SQLException {
+            BigDecimal biayaKerusakan, String catatanCheckout) throws SQLException {
         BigDecimal kerusakan = biayaKerusakan != null ? biayaKerusakan : BigDecimal.ZERO;
         if (kerusakan.compareTo(BigDecimal.ZERO) < 0) {
             throw new IllegalArgumentException("Biaya kerusakan tidak boleh negatif.");
@@ -212,7 +215,9 @@ public class SewaDAOImpl implements SewaDAO {
                 try (PreparedStatement ps = c.prepareStatement("SELECT deposit FROM kamar WHERE id = ? FOR UPDATE")) {
                     ps.setInt(1, kamarId);
                     try (ResultSet rs = ps.executeQuery()) {
-                        if (!rs.next()) throw new SQLException("Kamar tidak ditemukan.");
+                        if (!rs.next()) {
+                            throw new SQLException("Kamar tidak ditemukan.");
+                        }
                         depositAwal = rs.getBigDecimal("deposit");
                     }
                 }
@@ -257,23 +262,35 @@ public class SewaDAOImpl implements SewaDAO {
         s.setNamaPenyewa(rs.getString("nama_penyewa"));
         s.setNomorKamar(rs.getString("nomor_kamar"));
         Date tglMasuk = rs.getDate("tgl_masuk");
-        if (tglMasuk != null) s.setTglMasuk(tglMasuk.toLocalDate());
+        if (tglMasuk != null) {
+            s.setTglMasuk(tglMasuk.toLocalDate());
+        }
         s.setDurasiBulan(rs.getInt("durasi_bulan"));
         s.setStatus(rs.getString("status"));
         s.setAlasanTolak(rs.getString("alasan_tolak"));
         Timestamp exp = rs.getTimestamp("booking_expired_at");
-        if (exp != null) s.setBookingExpiredAt(exp.toLocalDateTime());
+        if (exp != null) {
+            s.setBookingExpiredAt(exp.toLocalDateTime());
+        }
         s.setNoKontrak(rs.getString("no_kontrak"));
         Date tglKontrak = rs.getDate("tgl_kontrak");
-        if (tglKontrak != null) s.setTglKontrak(tglKontrak.toLocalDate());
+        if (tglKontrak != null) {
+            s.setTglKontrak(tglKontrak.toLocalDate());
+        }
         Timestamp serah = rs.getTimestamp("tgl_serah_terima");
-        if (serah != null) s.setTglSerahTerima(serah.toLocalDateTime());
+        if (serah != null) {
+            s.setTglSerahTerima(serah.toLocalDateTime());
+        }
         s.setJumlahKunci(rs.getInt("jumlah_kunci"));
         s.setCatatanKondisiAwal(rs.getString("catatan_kondisi_awal"));
         Date kr = rs.getDate("tgl_keluar_rencana");
-        if (kr != null) s.setTglKeluarRencana(kr.toLocalDate());
+        if (kr != null) {
+            s.setTglKeluarRencana(kr.toLocalDate());
+        }
         Date ka = rs.getDate("tgl_keluar_aktual");
-        if (ka != null) s.setTglKeluarAktual(ka.toLocalDate());
+        if (ka != null) {
+            s.setTglKeluarAktual(ka.toLocalDate());
+        }
         s.setPotonganDeposit(rs.getBigDecimal("potongan_deposit"));
         s.setDepositDikembalikan(rs.getBigDecimal("deposit_dikembalikan"));
         s.setCatatanCheckout(rs.getString("catatan_checkout"));

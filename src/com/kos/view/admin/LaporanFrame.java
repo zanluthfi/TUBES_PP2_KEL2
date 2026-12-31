@@ -1,8 +1,5 @@
 package com.kos.view.admin;
 
-import com.kos.dao.TagihanDAO;
-import com.kos.dao.TagihanDAOImpl;
-import com.kos.model.Tagihan;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.Font;
@@ -11,6 +8,7 @@ import java.text.MessageFormat;
 import java.text.NumberFormat;
 import java.util.List;
 import java.util.Locale;
+
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
@@ -25,7 +23,12 @@ import javax.swing.SwingUtilities;
 import javax.swing.SwingWorker;
 import javax.swing.table.DefaultTableModel;
 
+import com.kos.dao.TagihanDAO;
+import com.kos.dao.TagihanDAOImpl;
+import com.kos.model.Tagihan;
+
 public class LaporanFrame extends JFrame {
+
     private final TagihanDAO tagihanDAO = new TagihanDAOImpl();
     private final NumberFormat rupiah = NumberFormat.getCurrencyInstance(Locale.forLanguageTag("id-ID"));
 
@@ -40,7 +43,9 @@ public class LaporanFrame extends JFrame {
     private final DefaultTableModel model = new DefaultTableModel(
             new Object[]{"Periode", "Kamar", "Penyewa", "Jenis", "Sewa", "Deposit", "Total", "Status"}, 0) {
         @Override
-        public boolean isCellEditable(int row, int col) { return false; }
+        public boolean isCellEditable(int row, int col) {
+            return false;
+        }
     };
     private final JTable table = new JTable(model);
 
@@ -129,9 +134,9 @@ public class LaporanFrame extends JFrame {
                     for (Tagihan t : list) {
                         sumTotal = sumTotal.add(t.getTotal());
                         model.addRow(new Object[]{
-                                t.getPeriode(), t.getNomorKamar(), t.getNamaPenyewa(), t.getJenis(),
-                                rupiah.format(t.getJumlahSewa()), rupiah.format(t.getJumlahDeposit()),
-                                rupiah.format(t.getTotal()), t.getStatus()
+                            t.getPeriode(), t.getNomorKamar(), t.getNamaPenyewa(), t.getJenis(),
+                            rupiah.format(t.getJumlahSewa()), rupiah.format(t.getJumlahDeposit()),
+                            rupiah.format(t.getTotal()), t.getStatus()
                         });
                     }
                     lblParam.setText("Parameter: Periode=" + labelPeriode + " | Status=" + status);

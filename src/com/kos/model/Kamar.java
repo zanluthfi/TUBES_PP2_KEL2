@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.util.Set;
 
 public class Kamar {
+
     private static final Set<String> STATUS_VALID = Set.of("KOSONG", "DIPESAN", "TERISI");
 
     private int id;
@@ -25,10 +26,18 @@ public class Kamar {
         setStatus(status);
     }
 
-    public int getId() { return id; }
-    public void setId(int id) { this.id = id; }
+    public int getId() {
+        return id;
+    }
 
-    public String getNomor() { return nomor; }
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public String getNomor() {
+        return nomor;
+    }
+
     public void setNomor(String nomor) {
         if (nomor == null || nomor.trim().isEmpty()) {
             throw new IllegalArgumentException("Nomor kamar wajib diisi.");
@@ -36,7 +45,10 @@ public class Kamar {
         this.nomor = nomor.trim();
     }
 
-    public BigDecimal getHargaPerBulan() { return hargaPerBulan; }
+    public BigDecimal getHargaPerBulan() {
+        return hargaPerBulan;
+    }
+
     public void setHargaPerBulan(BigDecimal hargaPerBulan) {
         if (hargaPerBulan == null || hargaPerBulan.compareTo(BigDecimal.ZERO) <= 0) {
             throw new IllegalArgumentException("Harga per bulan harus lebih dari 0.");
@@ -44,7 +56,10 @@ public class Kamar {
         this.hargaPerBulan = hargaPerBulan;
     }
 
-    public BigDecimal getDeposit() { return deposit; }
+    public BigDecimal getDeposit() {
+        return deposit;
+    }
+
     public void setDeposit(BigDecimal deposit) {
         if (deposit == null || deposit.compareTo(BigDecimal.ZERO) < 0) {
             throw new IllegalArgumentException("Deposit tidak boleh negatif.");
@@ -52,7 +67,10 @@ public class Kamar {
         this.deposit = deposit;
     }
 
-    public String getStatus() { return status; }
+    public String getStatus() {
+        return status;
+    }
+
     public void setStatus(String status) {
         if (status == null || !STATUS_VALID.contains(status)) {
             throw new IllegalArgumentException("Status kamar tidak valid: " + status);

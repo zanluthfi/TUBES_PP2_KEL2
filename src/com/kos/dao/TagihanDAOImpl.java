@@ -1,7 +1,5 @@
 package com.kos.dao;
 
-import com.kos.db.KoneksiDB;
-import com.kos.model.Tagihan;
 import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -11,10 +9,13 @@ import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.kos.db.KoneksiDB;
+import com.kos.model.Tagihan;
+
 public class TagihanDAOImpl implements TagihanDAO {
 
-    private static final String BASE_SELECT =
-            "SELECT t.*, p.nama AS nama_penyewa, k.nomor AS nomor_kamar "
+    private static final String BASE_SELECT
+            = "SELECT t.*, p.nama AS nama_penyewa, k.nomor AS nomor_kamar "
             + "FROM tagihan t "
             + "JOIN sewa s ON s.id = t.sewa_id "
             + "JOIN penyewa p ON p.id = s.penyewa_id "
@@ -29,8 +30,7 @@ public class TagihanDAOImpl implements TagihanDAO {
                 + "COALESCE(s.booking_expired_at, NOW() + INTERVAL 2 HOUR), 'BELUM_BAYAR' "
                 + "FROM sewa s JOIN kamar k ON k.id = s.kamar_id "
                 + "WHERE s.id = ? AND s.status = 'DIPESAN'";
-        try (Connection c = KoneksiDB.getConnection();
-             PreparedStatement ps = c.prepareStatement(sql)) {
+        try (Connection c = KoneksiDB.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setString(1, periode.trim());
             ps.setInt(2, sewaId);
             if (ps.executeUpdate() == 0) {
@@ -48,8 +48,7 @@ public class TagihanDAOImpl implements TagihanDAO {
                 + "NOW() + INTERVAL 2 DAY, 'BELUM_BAYAR' "
                 + "FROM sewa s JOIN kamar k ON k.id = s.kamar_id "
                 + "WHERE s.id = ? AND s.status = 'AKTIF'";
-        try (Connection c = KoneksiDB.getConnection();
-             PreparedStatement ps = c.prepareStatement(sql)) {
+        try (Connection c = KoneksiDB.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setString(1, periode.trim());
             ps.setInt(2, sewaId);
             if (ps.executeUpdate() == 0) {
@@ -62,11 +61,12 @@ public class TagihanDAOImpl implements TagihanDAO {
     public List<Tagihan> cariTagihanPenyewa(int penyewaId) throws SQLException {
         String sql = BASE_SELECT + "WHERE s.penyewa_id = ? ORDER BY t.periode DESC, t.id DESC";
         List<Tagihan> list = new ArrayList<>();
-        try (Connection c = KoneksiDB.getConnection();
-             PreparedStatement ps = c.prepareStatement(sql)) {
+        try (Connection c = KoneksiDB.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setInt(1, penyewaId);
             try (ResultSet rs = ps.executeQuery()) {
-                while (rs.next()) list.add(mapRow(rs));
+                while (rs.next()) {
+                    list.add(mapRow(rs));
+                }
             }
         }
         return list;
@@ -88,13 +88,14 @@ public class TagihanDAOImpl implements TagihanDAO {
         sql.append(" ORDER BY t.periode DESC, k.nomor ASC");
 
         List<Tagihan> list = new ArrayList<>();
-        try (Connection c = KoneksiDB.getConnection();
-             PreparedStatement ps = c.prepareStatement(sql.toString())) {
+        try (Connection c = KoneksiDB.getConnection(); PreparedStatement ps = c.prepareStatement(sql.toString())) {
             for (int i = 0; i < params.size(); i++) {
                 ps.setObject(i + 1, params.get(i));
             }
             try (ResultSet rs = ps.executeQuery()) {
-                while (rs.next()) list.add(mapRow(rs));
+                while (rs.next()) {
+                    list.add(mapRow(rs));
+                }
             }
         }
         return list;
@@ -118,10 +119,14 @@ public class TagihanDAOImpl implements TagihanDAO {
         t.setJumlahDeposit(rs.getBigDecimal("jumlah_deposit"));
         t.setTotal(rs.getBigDecimal("total"));
         Timestamp jt = rs.getTimestamp("jatuh_tempo");
-        if (jt != null) t.setJatuhTempo(jt.toLocalDateTime());
+        if (jt != null) {
+            t.setJatuhTempo(jt.toLocalDateTime());
+        }
         t.setStatus(rs.getString("status"));
         Timestamp dp = rs.getTimestamp("dibayar_pada");
-        if (dp != null) t.setDibayarPada(dp.toLocalDateTime());
+        if (dp != null) {
+            t.setDibayarPada(dp.toLocalDateTime());
+        }
         return t;
     }
 
