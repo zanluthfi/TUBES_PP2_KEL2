@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 public class Tagihan {
+
     private int id;
     private int sewaId;
     private String nomorKamar;    // opsional hasil JOIN
@@ -23,25 +24,58 @@ public class Tagihan {
         this.total = s.add(d);
     }
 
-    public int getId() { return id; }
-    public void setId(int id) { this.id = id; }
+    public int getId() {
+        return id;
+    }
 
-    public int getSewaId() { return sewaId; }
-    public void setSewaId(int sewaId) { this.sewaId = sewaId; }
+    public void setId(int id) {
+        this.id = id;
+    }
 
-    public String getNomorKamar() { return nomorKamar; }
-    public void setNomorKamar(String nomorKamar) { this.nomorKamar = nomorKamar; }
+    public int getSewaId() {
+        return sewaId;
+    }
 
-    public String getNamaPenyewa() { return namaPenyewa; }
-    public void setNamaPenyewa(String namaPenyewa) { this.namaPenyewa = namaPenyewa; }
+    public void setSewaId(int sewaId) {
+        this.sewaId = sewaId;
+    }
 
-    public String getPeriode() { return periode; }
-    public void setPeriode(String periode) { this.periode = periode; }
+    public String getNomorKamar() {
+        return nomorKamar;
+    }
 
-    public String getJenis() { return jenis; }
-    public void setJenis(String jenis) { this.jenis = jenis; }
+    public void setNomorKamar(String nomorKamar) {
+        this.nomorKamar = nomorKamar;
+    }
 
-    public BigDecimal getJumlahSewa() { return jumlahSewa; }
+    public String getNamaPenyewa() {
+        return namaPenyewa;
+    }
+
+    public void setNamaPenyewa(String namaPenyewa) {
+        this.namaPenyewa = namaPenyewa;
+    }
+
+    public String getPeriode() {
+        return periode;
+    }
+
+    public void setPeriode(String periode) {
+        this.periode = periode;
+    }
+
+    public String getJenis() {
+        return jenis;
+    }
+
+    public void setJenis(String jenis) {
+        this.jenis = jenis;
+    }
+
+    public BigDecimal getJumlahSewa() {
+        return jumlahSewa;
+    }
+
     public void setJumlahSewa(BigDecimal jumlahSewa) {
         if (jumlahSewa == null || jumlahSewa.compareTo(BigDecimal.ZERO) < 0) {
             throw new IllegalArgumentException("Jumlah sewa tidak boleh negatif.");
@@ -49,7 +83,10 @@ public class Tagihan {
         this.jumlahSewa = jumlahSewa;
     }
 
-    public BigDecimal getJumlahDeposit() { return jumlahDeposit; }
+    public BigDecimal getJumlahDeposit() {
+        return jumlahDeposit;
+    }
+
     public void setJumlahDeposit(BigDecimal jumlahDeposit) {
         if (jumlahDeposit == null || jumlahDeposit.compareTo(BigDecimal.ZERO) < 0) {
             throw new IllegalArgumentException("Jumlah deposit tidak boleh negatif.");
@@ -57,15 +94,35 @@ public class Tagihan {
         this.jumlahDeposit = jumlahDeposit;
     }
 
-    public BigDecimal getTotal() { return total; }
-    public void setTotal(BigDecimal total) { this.total = total; }
+    public BigDecimal getTotal() {
+        return total;
+    }
 
-    public LocalDateTime getJatuhTempo() { return jatuhTempo; }
-    public void setJatuhTempo(LocalDateTime jatuhTempo) { this.jatuhTempo = jatuhTempo; }
+    public void setTotal(BigDecimal total) {
+        this.total = total;
+    }
 
-    public String getStatus() { return status; }
-    public void setStatus(String status) { this.status = status; }
+    public LocalDateTime getJatuhTempo() {
+        return jatuhTempo;
+    }
 
-    public LocalDateTime getDibayarPada() { return dibayarPada; }
-    public void setDibayarPada(LocalDateTime dibayarPada) { this.dibayarPada = dibayarPada; }
+    public void setJatuhTempo(LocalDateTime jatuhTempo) {
+        this.jatuhTempo = jatuhTempo;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public LocalDateTime getDibayarPada() {
+        return dibayarPada;
+    }
+
+    public void setDibayarPada(LocalDateTime dibayarPada) {
+        this.dibayarPada = dibayarPada;
+    }
 }

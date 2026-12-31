@@ -1,11 +1,5 @@
 package com.kos.view.admin;
 
-import com.kos.dao.SewaDAO;
-import com.kos.dao.SewaDAOImpl;
-import com.kos.dao.TagihanDAO;
-import com.kos.dao.TagihanDAOImpl;
-import com.kos.model.Sewa;
-import com.kos.util.Validator;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.math.BigDecimal;
@@ -14,6 +8,7 @@ import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.ArrayList;
 import java.util.List;
+
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
@@ -27,7 +22,15 @@ import javax.swing.SwingUtilities;
 import javax.swing.SwingWorker;
 import javax.swing.table.DefaultTableModel;
 
+import com.kos.dao.SewaDAO;
+import com.kos.dao.SewaDAOImpl;
+import com.kos.dao.TagihanDAO;
+import com.kos.dao.TagihanDAOImpl;
+import com.kos.model.Sewa;
+import com.kos.util.Validator;
+
 public class VerifikasiSewaFrame extends JFrame {
+
     private final SewaDAO sewaDAO = new SewaDAOImpl();
     private final TagihanDAO tagihanDAO = new TagihanDAOImpl();
     private List<Sewa> dataSewa = new ArrayList<>();
@@ -38,7 +41,9 @@ public class VerifikasiSewaFrame extends JFrame {
     private final DefaultTableModel model = new DefaultTableModel(
             new Object[]{"ID", "No. Kontrak", "Penyewa", "Kamar", "Tgl Masuk", "Durasi", "Status", "Deposit Kembali"}, 0) {
         @Override
-        public boolean isCellEditable(int row, int col) { return false; }
+        public boolean isCellEditable(int row, int col) {
+            return false;
+        }
     };
     private final JTable table = new JTable(model);
 
@@ -102,14 +107,14 @@ public class VerifikasiSewaFrame extends JFrame {
                     model.setRowCount(0);
                     for (Sewa s : dataSewa) {
                         model.addRow(new Object[]{
-                                s.getId(),
-                                s.getNoKontrak() != null ? s.getNoKontrak() : "-",
-                                s.getNamaPenyewa(),
-                                s.getNomorKamar(),
-                                s.getTglMasuk(),
-                                s.getDurasiBulan() + " bln",
-                                s.getStatus(),
-                                s.getDepositDikembalikan()
+                            s.getId(),
+                            s.getNoKontrak() != null ? s.getNoKontrak() : "-",
+                            s.getNamaPenyewa(),
+                            s.getNomorKamar(),
+                            s.getTglMasuk(),
+                            s.getDurasiBulan() + " bln",
+                            s.getStatus(),
+                            s.getDepositDikembalikan()
                         });
                     }
                 } catch (Exception ex) {
@@ -130,10 +135,17 @@ public class VerifikasiSewaFrame extends JFrame {
 
     private void setujui() {
         Sewa s = pilihSewa();
-        if (s == null) return;
+        if (s == null) {
+            return;
+        }
         String noKontrak = JOptionPane.showInputDialog(this, "Nomor Kontrak (unik):", "KTR-" + LocalDate.now().getYear() + "-");
-        if (noKontrak == null) return;
-        if (Validator.isKosong(noKontrak)) { tampilError("Nomor kontrak wajib diisi."); return; }
+        if (noKontrak == null) {
+            return;
+        }
+        if (Validator.isKosong(noKontrak)) {
+            tampilError("Nomor kontrak wajib diisi.");
+            return;
+        }
 
         String periode = YearMonth.now().toString();
         jalankanTx(() -> {
@@ -145,10 +157,17 @@ public class VerifikasiSewaFrame extends JFrame {
 
     private void tolak() {
         Sewa s = pilihSewa();
-        if (s == null) return;
+        if (s == null) {
+            return;
+        }
         String alasan = JOptionPane.showInputDialog(this, "Alasan penolakan:");
-        if (alasan == null) return;
-        if (Validator.isKosong(alasan)) { tampilError("Alasan penolakan wajib diisi."); return; }
+        if (alasan == null) {
+            return;
+        }
+        if (Validator.isKosong(alasan)) {
+            tampilError("Alasan penolakan wajib diisi.");
+            return;
+        }
 
         jalankanTx(() -> {
             sewaDAO.updatePengajuanDitolak(s.getId(), alasan.trim());
@@ -158,10 +177,17 @@ public class VerifikasiSewaFrame extends JFrame {
 
     private void serahTerima() {
         Sewa s = pilihSewa();
-        if (s == null) return;
+        if (s == null) {
+            return;
+        }
         String jmlStr = JOptionPane.showInputDialog(this, "Jumlah kunci diserahkan:", "2");
-        if (jmlStr == null) return;
-        if (!Validator.isAngkaNonNegatif(jmlStr)) { tampilError("Jumlah kunci harus angka 0 atau lebih."); return; }
+        if (jmlStr == null) {
+            return;
+        }
+        if (!Validator.isAngkaNonNegatif(jmlStr)) {
+            tampilError("Jumlah kunci harus angka 0 atau lebih.");
+            return;
+        }
 
         int jmlKunci;
         try {
@@ -171,7 +197,9 @@ public class VerifikasiSewaFrame extends JFrame {
             return;
         }
         String catatan = JOptionPane.showInputDialog(this, "Catatan kondisi kamar awal:", "Kondisi baik & lengkap");
-        if (catatan == null) return;
+        if (catatan == null) {
+            return;
+        }
 
         jalankanTx(() -> {
             sewaDAO.serahTerimaKunciTx(s.getId(), s.getKamarId(), jmlKunci, catatan.trim());
@@ -181,10 +209,17 @@ public class VerifikasiSewaFrame extends JFrame {
 
     private void generateBulanan() {
         Sewa s = pilihSewa();
-        if (s == null) return;
+        if (s == null) {
+            return;
+        }
         String periode = JOptionPane.showInputDialog(this, "Periode tagihan (YYYY-MM):", YearMonth.now().toString());
-        if (periode == null) return;
-        if (!periode.trim().matches("\\d{4}-\\d{2}")) { tampilError("Format periode harus YYYY-MM."); return; }
+        if (periode == null) {
+            return;
+        }
+        if (!periode.trim().matches("\\d{4}-\\d{2}")) {
+            tampilError("Format periode harus YYYY-MM.");
+            return;
+        }
 
         jalankanTx(() -> {
             tagihanDAO.generateBulanan(s.getId(), periode.trim());
@@ -194,13 +229,22 @@ public class VerifikasiSewaFrame extends JFrame {
 
     private void checkout() {
         Sewa s = pilihSewa();
-        if (s == null) return;
+        if (s == null) {
+            return;
+        }
         String kerusakanStr = JOptionPane.showInputDialog(this, "Biaya kerusakan (Rp, 0 jika tidak ada):", "0");
-        if (kerusakanStr == null) return;
-        if (!Validator.isAngkaNonNegatif(kerusakanStr)) { tampilError("Biaya kerusakan harus angka 0 atau lebih."); return; }
+        if (kerusakanStr == null) {
+            return;
+        }
+        if (!Validator.isAngkaNonNegatif(kerusakanStr)) {
+            tampilError("Biaya kerusakan harus angka 0 atau lebih.");
+            return;
+        }
 
         String catatan = JOptionPane.showInputDialog(this, "Catatan check-out:", "Kunci dikembalikan");
-        if (catatan == null) return;
+        if (catatan == null) {
+            return;
+        }
 
         BigDecimal kerusakan = new BigDecimal(kerusakanStr.trim());
         jalankanTx(() -> {
@@ -216,6 +260,7 @@ public class VerifikasiSewaFrame extends JFrame {
 
     @FunctionalInterface
     private interface AksiDb {
+
         String run() throws Exception;
     }
 

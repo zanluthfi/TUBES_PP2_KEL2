@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 public class Sewa {
+
     private int id;
     private int penyewaId;
     private int kamarId;
@@ -35,69 +36,169 @@ public class Sewa {
         return sisa.compareTo(BigDecimal.ZERO) > 0 ? sisa : BigDecimal.ZERO;
     }
 
-    public int getId() { return id; }
-    public void setId(int id) { this.id = id; }
+    public int getId() {
+        return id;
+    }
 
-    public int getPenyewaId() { return penyewaId; }
-    public void setPenyewaId(int penyewaId) { this.penyewaId = penyewaId; }
+    public void setId(int id) {
+        this.id = id;
+    }
 
-    public int getKamarId() { return kamarId; }
-    public void setKamarId(int kamarId) { this.kamarId = kamarId; }
+    public int getPenyewaId() {
+        return penyewaId;
+    }
 
-    public String getNamaPenyewa() { return namaPenyewa; }
-    public void setNamaPenyewa(String namaPenyewa) { this.namaPenyewa = namaPenyewa; }
+    public void setPenyewaId(int penyewaId) {
+        this.penyewaId = penyewaId;
+    }
 
-    public String getNomorKamar() { return nomorKamar; }
-    public void setNomorKamar(String nomorKamar) { this.nomorKamar = nomorKamar; }
+    public int getKamarId() {
+        return kamarId;
+    }
 
-    public LocalDate getTglMasuk() { return tglMasuk; }
-    public void setTglMasuk(LocalDate tglMasuk) { this.tglMasuk = tglMasuk; }
+    public void setKamarId(int kamarId) {
+        this.kamarId = kamarId;
+    }
 
-    public int getDurasiBulan() { return durasiBulan; }
+    public String getNamaPenyewa() {
+        return namaPenyewa;
+    }
+
+    public void setNamaPenyewa(String namaPenyewa) {
+        this.namaPenyewa = namaPenyewa;
+    }
+
+    public String getNomorKamar() {
+        return nomorKamar;
+    }
+
+    public void setNomorKamar(String nomorKamar) {
+        this.nomorKamar = nomorKamar;
+    }
+
+    public LocalDate getTglMasuk() {
+        return tglMasuk;
+    }
+
+    public void setTglMasuk(LocalDate tglMasuk) {
+        this.tglMasuk = tglMasuk;
+    }
+
+    public int getDurasiBulan() {
+        return durasiBulan;
+    }
+
     public void setDurasiBulan(int durasiBulan) {
-        if (durasiBulan <= 0) throw new IllegalArgumentException("Durasi sewa harus lebih dari 0 bulan.");
+        if (durasiBulan <= 0) {
+            throw new IllegalArgumentException("Durasi sewa harus lebih dari 0 bulan.");
+        }
         this.durasiBulan = durasiBulan;
     }
 
-    public String getStatus() { return status; }
-    public void setStatus(String status) { this.status = status; }
+    public String getStatus() {
+        return status;
+    }
 
-    public String getAlasanTolak() { return alasanTolak; }
-    public void setAlasanTolak(String alasanTolak) { this.alasanTolak = alasanTolak; }
+    public void setStatus(String status) {
+        this.status = status;
+    }
 
-    public LocalDateTime getBookingExpiredAt() { return bookingExpiredAt; }
-    public void setBookingExpiredAt(LocalDateTime bookingExpiredAt) { this.bookingExpiredAt = bookingExpiredAt; }
+    public String getAlasanTolak() {
+        return alasanTolak;
+    }
 
-    public String getNoKontrak() { return noKontrak; }
-    public void setNoKontrak(String noKontrak) { this.noKontrak = noKontrak; }
+    public void setAlasanTolak(String alasanTolak) {
+        this.alasanTolak = alasanTolak;
+    }
 
-    public LocalDate getTglKontrak() { return tglKontrak; }
-    public void setTglKontrak(LocalDate tglKontrak) { this.tglKontrak = tglKontrak; }
+    public LocalDateTime getBookingExpiredAt() {
+        return bookingExpiredAt;
+    }
 
-    public LocalDateTime getTglSerahTerima() { return tglSerahTerima; }
-    public void setTglSerahTerima(LocalDateTime tglSerahTerima) { this.tglSerahTerima = tglSerahTerima; }
+    public void setBookingExpiredAt(LocalDateTime bookingExpiredAt) {
+        this.bookingExpiredAt = bookingExpiredAt;
+    }
 
-    public int getJumlahKunci() { return jumlahKunci; }
+    public String getNoKontrak() {
+        return noKontrak;
+    }
+
+    public void setNoKontrak(String noKontrak) {
+        this.noKontrak = noKontrak;
+    }
+
+    public LocalDate getTglKontrak() {
+        return tglKontrak;
+    }
+
+    public void setTglKontrak(LocalDate tglKontrak) {
+        this.tglKontrak = tglKontrak;
+    }
+
+    public LocalDateTime getTglSerahTerima() {
+        return tglSerahTerima;
+    }
+
+    public void setTglSerahTerima(LocalDateTime tglSerahTerima) {
+        this.tglSerahTerima = tglSerahTerima;
+    }
+
+    public int getJumlahKunci() {
+        return jumlahKunci;
+    }
+
     public void setJumlahKunci(int jumlahKunci) {
-        if (jumlahKunci < 0) throw new IllegalArgumentException("Jumlah kunci tidak boleh negatif.");
+        if (jumlahKunci < 0) {
+            throw new IllegalArgumentException("Jumlah kunci tidak boleh negatif.");
+        }
         this.jumlahKunci = jumlahKunci;
     }
 
-    public String getCatatanKondisiAwal() { return catatanKondisiAwal; }
-    public void setCatatanKondisiAwal(String catatanKondisiAwal) { this.catatanKondisiAwal = catatanKondisiAwal; }
+    public String getCatatanKondisiAwal() {
+        return catatanKondisiAwal;
+    }
 
-    public LocalDate getTglKeluarRencana() { return tglKeluarRencana; }
-    public void setTglKeluarRencana(LocalDate tglKeluarRencana) { this.tglKeluarRencana = tglKeluarRencana; }
+    public void setCatatanKondisiAwal(String catatanKondisiAwal) {
+        this.catatanKondisiAwal = catatanKondisiAwal;
+    }
 
-    public LocalDate getTglKeluarAktual() { return tglKeluarAktual; }
-    public void setTglKeluarAktual(LocalDate tglKeluarAktual) { this.tglKeluarAktual = tglKeluarAktual; }
+    public LocalDate getTglKeluarRencana() {
+        return tglKeluarRencana;
+    }
 
-    public BigDecimal getPotonganDeposit() { return potonganDeposit; }
-    public void setPotonganDeposit(BigDecimal potonganDeposit) { this.potonganDeposit = potonganDeposit; }
+    public void setTglKeluarRencana(LocalDate tglKeluarRencana) {
+        this.tglKeluarRencana = tglKeluarRencana;
+    }
 
-    public BigDecimal getDepositDikembalikan() { return depositDikembalikan; }
-    public void setDepositDikembalikan(BigDecimal depositDikembalikan) { this.depositDikembalikan = depositDikembalikan; }
+    public LocalDate getTglKeluarAktual() {
+        return tglKeluarAktual;
+    }
 
-    public String getCatatanCheckout() { return catatanCheckout; }
-    public void setCatatanCheckout(String catatanCheckout) { this.catatanCheckout = catatanCheckout; }
+    public void setTglKeluarAktual(LocalDate tglKeluarAktual) {
+        this.tglKeluarAktual = tglKeluarAktual;
+    }
+
+    public BigDecimal getPotonganDeposit() {
+        return potonganDeposit;
+    }
+
+    public void setPotonganDeposit(BigDecimal potonganDeposit) {
+        this.potonganDeposit = potonganDeposit;
+    }
+
+    public BigDecimal getDepositDikembalikan() {
+        return depositDikembalikan;
+    }
+
+    public void setDepositDikembalikan(BigDecimal depositDikembalikan) {
+        this.depositDikembalikan = depositDikembalikan;
+    }
+
+    public String getCatatanCheckout() {
+        return catatanCheckout;
+    }
+
+    public void setCatatanCheckout(String catatanCheckout) {
+        this.catatanCheckout = catatanCheckout;
+    }
 }

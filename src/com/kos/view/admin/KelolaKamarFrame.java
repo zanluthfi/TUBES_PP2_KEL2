@@ -1,9 +1,5 @@
 package com.kos.view.admin;
 
-import com.kos.dao.KamarDAO;
-import com.kos.dao.KamarDAOImpl;
-import com.kos.model.Kamar;
-import com.kos.util.Validator;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.GridBagConstraints;
@@ -12,6 +8,7 @@ import java.awt.Insets;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.List;
+
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -27,7 +24,13 @@ import javax.swing.SwingUtilities;
 import javax.swing.SwingWorker;
 import javax.swing.table.DefaultTableModel;
 
+import com.kos.dao.KamarDAO;
+import com.kos.dao.KamarDAOImpl;
+import com.kos.model.Kamar;
+import com.kos.util.Validator;
+
 public class KelolaKamarFrame extends JFrame {
+
     private final KamarDAO kamarDAO = new KamarDAOImpl();
 
     private final JTextField tfCari = new JTextField(14);
@@ -75,7 +78,9 @@ public class KelolaKamarFrame extends JFrame {
         // Tabel
         table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         table.getSelectionModel().addListSelectionListener(e -> {
-            if (!e.getValueIsAdjusting()) isiFormDariTabel();
+            if (!e.getValueIsAdjusting()) {
+                isiFormDariTabel();
+            }
         });
         add(new JScrollPane(table), BorderLayout.CENTER);
 
@@ -88,15 +93,25 @@ public class KelolaKamarFrame extends JFrame {
         g.insets = new Insets(4, 6, 4, 6);
         g.anchor = GridBagConstraints.WEST;
 
-        g.gridx = 0; g.gridy = 0; pForm.add(new JLabel("Nomor Kamar:"), g);
-        g.gridx = 1; pForm.add(tfNomor, g);
-        g.gridx = 2; pForm.add(new JLabel("Harga / Bulan:"), g);
-        g.gridx = 3; pForm.add(tfHarga, g);
+        g.gridx = 0;
+        g.gridy = 0;
+        pForm.add(new JLabel("Nomor Kamar:"), g);
+        g.gridx = 1;
+        pForm.add(tfNomor, g);
+        g.gridx = 2;
+        pForm.add(new JLabel("Harga / Bulan:"), g);
+        g.gridx = 3;
+        pForm.add(tfHarga, g);
 
-        g.gridx = 0; g.gridy = 1; pForm.add(new JLabel("Deposit:"), g);
-        g.gridx = 1; pForm.add(tfDeposit, g);
-        g.gridx = 2; pForm.add(new JLabel("Status:"), g);
-        g.gridx = 3; pForm.add(cbStatus, g);
+        g.gridx = 0;
+        g.gridy = 1;
+        pForm.add(new JLabel("Deposit:"), g);
+        g.gridx = 1;
+        pForm.add(tfDeposit, g);
+        g.gridx = 2;
+        pForm.add(new JLabel("Status:"), g);
+        g.gridx = 3;
+        pForm.add(cbStatus, g);
 
         JPanel pTombol = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 4));
         JButton btnTambah = new JButton("Tambah");
@@ -143,7 +158,7 @@ public class KelolaKamarFrame extends JFrame {
                     model.setRowCount(0);
                     for (Kamar k : list) {
                         model.addRow(new Object[]{
-                                k.getId(), k.getNomor(), k.getHargaPerBulan(), k.getDeposit(), k.getStatus()
+                            k.getId(), k.getNomor(), k.getHargaPerBulan(), k.getDeposit(), k.getStatus()
                         });
                     }
                     if (list.isEmpty()) {
@@ -167,9 +182,18 @@ public class KelolaKamarFrame extends JFrame {
         String depositStr = tfDeposit.getText().trim();
         String status = (String) cbStatus.getSelectedItem();
 
-        if (Validator.isKosong(nomor)) { tampilError("Nomor kamar wajib diisi."); return; }
-        if (!Validator.isAngkaPositif(hargaStr)) { tampilError("Harga per bulan harus angka lebih dari 0."); return; }
-        if (!Validator.isAngkaNonNegatif(depositStr)) { tampilError("Deposit harus angka 0 atau lebih."); return; }
+        if (Validator.isKosong(nomor)) {
+            tampilError("Nomor kamar wajib diisi.");
+            return;
+        }
+        if (!Validator.isAngkaPositif(hargaStr)) {
+            tampilError("Harga per bulan harus angka lebih dari 0.");
+            return;
+        }
+        if (!Validator.isAngkaNonNegatif(depositStr)) {
+            tampilError("Deposit harus angka 0 atau lebih.");
+            return;
+        }
 
         int idTarget = isUbah ? selectedId : 0;
         Kamar k = new Kamar(idTarget, nomor, new BigDecimal(hargaStr), new BigDecimal(depositStr), status);
@@ -180,7 +204,11 @@ public class KelolaKamarFrame extends JFrame {
                 if (kamarDAO.cekNomorAda(k.getNomor(), idTarget)) {
                     return false;
                 }
-                if (isUbah) kamarDAO.ubah(k); else kamarDAO.tambah(k);
+                if (isUbah) {
+                    kamarDAO.ubah(k);
+                } else {
+                    kamarDAO.tambah(k);
+                }
                 return true;
             }
 
@@ -209,7 +237,9 @@ public class KelolaKamarFrame extends JFrame {
         }
         int konf = JOptionPane.showConfirmDialog(this,
                 "Hapus kamar " + tfNomor.getText() + "?", "Konfirmasi", JOptionPane.YES_NO_OPTION);
-        if (konf != JOptionPane.YES_OPTION) return;
+        if (konf != JOptionPane.YES_OPTION) {
+            return;
+        }
 
         int idTarget = selectedId;
         new SwingWorker<Void, Void>() {
@@ -235,7 +265,9 @@ public class KelolaKamarFrame extends JFrame {
 
     private void isiFormDariTabel() {
         int row = table.getSelectedRow();
-        if (row < 0) return;
+        if (row < 0) {
+            return;
+        }
         selectedId = (int) model.getValueAt(row, 0);
         tfNomor.setText(String.valueOf(model.getValueAt(row, 1)));
         tfHarga.setText(String.valueOf(model.getValueAt(row, 2)));
@@ -259,8 +291,12 @@ public class KelolaKamarFrame extends JFrame {
     private String pesanSqlRamah(Exception ex, String fallback) {
         Throwable cause = ex.getCause() != null ? ex.getCause() : ex;
         if (cause instanceof SQLException sqlEx) {
-            if (sqlEx.getErrorCode() == 1062) return "Nomor kamar sudah terdaftar.";
-            if (sqlEx.getErrorCode() == 1451) return "Kamar tidak bisa dihapus karena sudah dipakai di data sewa.";
+            if (sqlEx.getErrorCode() == 1062) {
+                return "Nomor kamar sudah terdaftar.";
+            }
+            if (sqlEx.getErrorCode() == 1451) {
+                return "Kamar tidak bisa dihapus karena sudah dipakai di data sewa.";
+            }
         }
         return fallback + " (" + rootMessage(ex) + ")";
     }

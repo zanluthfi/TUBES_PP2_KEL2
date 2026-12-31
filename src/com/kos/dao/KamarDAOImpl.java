@@ -1,7 +1,5 @@
 package com.kos.dao;
 
-import com.kos.db.KoneksiDB;
-import com.kos.model.Kamar;
 import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -11,7 +9,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
+import com.kos.db.KoneksiDB;
+import com.kos.model.Kamar;
+
 public class KamarDAOImpl implements KamarDAO {
+
     private static final Set<String> STATUS_VALID = Set.of("KOSONG", "DIPESAN", "TERISI");
 
     @Override
@@ -55,8 +57,7 @@ public class KamarDAOImpl implements KamarDAO {
     @Override
     public boolean cekNomorAda(String nomor, int excludeId) throws SQLException {
         String sql = "SELECT 1 FROM kamar WHERE nomor = ? AND id <> ? LIMIT 1";
-        try (Connection c = KoneksiDB.getConnection();
-             PreparedStatement ps = c.prepareStatement(sql)) {
+        try (Connection c = KoneksiDB.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setString(1, nomor.trim());
             ps.setInt(2, excludeId);
             try (ResultSet rs = ps.executeQuery()) {
@@ -68,8 +69,7 @@ public class KamarDAOImpl implements KamarDAO {
     @Override
     public void tambah(Kamar k) throws SQLException {
         String sql = "INSERT INTO kamar (nomor, harga_per_bulan, deposit, status) VALUES (?, ?, ?, ?)";
-        try (Connection c = KoneksiDB.getConnection();
-             PreparedStatement ps = c.prepareStatement(sql)) {
+        try (Connection c = KoneksiDB.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setString(1, k.getNomor());
             ps.setBigDecimal(2, k.getHargaPerBulan());
             ps.setBigDecimal(3, k.getDeposit());
@@ -81,8 +81,7 @@ public class KamarDAOImpl implements KamarDAO {
     @Override
     public void ubah(Kamar k) throws SQLException {
         String sql = "UPDATE kamar SET nomor = ?, harga_per_bulan = ?, deposit = ?, status = ? WHERE id = ?";
-        try (Connection c = KoneksiDB.getConnection();
-             PreparedStatement ps = c.prepareStatement(sql)) {
+        try (Connection c = KoneksiDB.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setString(1, k.getNomor());
             ps.setBigDecimal(2, k.getHargaPerBulan());
             ps.setBigDecimal(3, k.getDeposit());
@@ -95,8 +94,7 @@ public class KamarDAOImpl implements KamarDAO {
     @Override
     public void hapus(int id) throws SQLException {
         String sql = "DELETE FROM kamar WHERE id = ?";
-        try (Connection c = KoneksiDB.getConnection();
-             PreparedStatement ps = c.prepareStatement(sql)) {
+        try (Connection c = KoneksiDB.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setInt(1, id);
             ps.executeUpdate();
         }
@@ -108,8 +106,7 @@ public class KamarDAOImpl implements KamarDAO {
             throw new IllegalArgumentException("Status kamar tidak valid: " + status);
         }
         String sql = "UPDATE kamar SET status = ? WHERE id = ?";
-        try (Connection c = KoneksiDB.getConnection();
-             PreparedStatement ps = c.prepareStatement(sql)) {
+        try (Connection c = KoneksiDB.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setString(1, status);
             ps.setInt(2, id);
             ps.executeUpdate();
@@ -118,8 +115,7 @@ public class KamarDAOImpl implements KamarDAO {
 
     private List<Kamar> jalankanQueryList(String sql, List<Object> params) throws SQLException {
         List<Kamar> list = new ArrayList<>();
-        try (Connection c = KoneksiDB.getConnection();
-             PreparedStatement ps = c.prepareStatement(sql)) {
+        try (Connection c = KoneksiDB.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
             for (int i = 0; i < params.size(); i++) {
                 ps.setObject(i + 1, params.get(i));
             }
