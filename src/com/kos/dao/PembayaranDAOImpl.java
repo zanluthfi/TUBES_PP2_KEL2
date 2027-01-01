@@ -176,11 +176,12 @@ public class PembayaranDAOImpl implements PembayaranDAO {
                     "Alasan penolakan wajib diisi jika bukti tidak valid.");
         }
 
-        // Ambil info tagihan sekaligus bandingkan NOW() > jatuh_tempo di server MySQL
-        String sqlCek = "SELECT p.tagihan_id, p.status_verifikasi, t.jenis, "
-                + "(NOW() > t.jatuh_tempo) AS sudah_lewat "
+        // Ambil info tagihan + sewa sekaligus bandingkan NOW() > jatuh_tempo di server MySQL
+        String sqlCek = "SELECT p.tagihan_id, p.status_verifikasi, t.jenis, t.status AS status_tagihan, "
+                + "s.status AS status_sewa, (NOW() > t.jatuh_tempo) AS sudah_lewat "
                 + "FROM pembayaran p "
                 + "JOIN tagihan t ON p.tagihan_id = t.id "
+                + "JOIN sewa s ON s.id = t.sewa_id "
                 + "WHERE p.id = ? FOR UPDATE";
 
         String sqlUpdateBayarValid =
@@ -201,6 +202,8 @@ public class PembayaranDAOImpl implements PembayaranDAO {
                 int tagihanId;
                 String statusVerifikasi;
                 String jenisTagihan;
+                String statusTagihan;
+                String statusSewa;
                 boolean sudahLewatJatuhTempo;
 
                 try (PreparedStatement psCek = conn.prepareStatement(sqlCek)) {
@@ -212,6 +215,8 @@ public class PembayaranDAOImpl implements PembayaranDAO {
                         tagihanId = rs.getInt("tagihan_id");
                         statusVerifikasi = rs.getString("status_verifikasi");
                         jenisTagihan = rs.getString("jenis");
+                        statusTagihan = rs.getString("status_tagihan");
+                        statusSewa = rs.getString("status_sewa");
                         sudahLewatJatuhTempo = rs.getInt("sudah_lewat") == 1;
                     }
                 }
@@ -224,6 +229,13 @@ public class PembayaranDAOImpl implements PembayaranDAO {
                 }
 
                 if (valid) {
+                    // B-01: cegah menyetujui bukti bayar untuk tagihan DIBATALKAN / booking yang sudah BATAL
+                    if ("DIBATALKAN".equals(statusTagihan)
+                            || ("AWAL".equals(jenisTagihan) && !"DIPESAN".equals(statusSewa))) {
+                        throw new SQLException(
+                                "Pembayaran tidak dapat disetujui karena tagihan berstatus "
+                                + statusTagihan + " atau sewa berstatus " + statusSewa + ".");
+                    }
                     // Bukti VALID -> tandai pembayaran VALID & tagihan LUNAS
                     try (PreparedStatement psBayar = conn.prepareStatement(sqlUpdateBayarValid)) {
                         psBayar.setInt(1, adminUserId);

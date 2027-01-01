@@ -102,8 +102,8 @@ public class TagihanDAOImpl implements TagihanDAO {
     }
 
     private void validasiPeriode(String periode) {
-        if (periode == null || !periode.trim().matches("\\d{4}-\\d{2}")) {
-            throw new IllegalArgumentException("Format periode harus YYYY-MM (contoh: 2026-12).");
+        if (periode == null || !periode.trim().matches("\\d{4}-(0[1-9]|1[0-2])")) {
+            throw new IllegalArgumentException("Format periode harus YYYY-MM dengan bulan 01-12 (contoh: 2026-12).");
         }
     }
 

@@ -226,6 +226,37 @@ public class SewaDAOImpl implements SewaDAO {
                 BigDecimal potongan = kerusakan.add(tunggakan);
                 BigDecimal dikembalikan = Sewa.hitungDepositDikembalikan(depositAwal, kerusakan, tunggakan);
 
+                // B-03: lunasi tagihan yang tertutup sisa deposit (setelah biaya kerusakan)
+                BigDecimal sisaDeposit = depositAwal.subtract(kerusakan);
+                if (sisaDeposit.compareTo(BigDecimal.ZERO) > 0) {
+                    String sqlUnpaid = "SELECT id, total FROM tagihan "
+                            + "WHERE sewa_id = ? AND status IN ('BELUM_BAYAR', 'TERLAMBAT') "
+                            + "ORDER BY periode ASC, id ASC";
+                    java.util.List<Integer> tagihanLunas = new ArrayList<>();
+                    try (PreparedStatement ps = c.prepareStatement(sqlUnpaid)) {
+                        ps.setInt(1, sewaId);
+                        try (ResultSet rs = ps.executeQuery()) {
+                            while (rs.next()) {
+                                BigDecimal tot = rs.getBigDecimal("total");
+                                if (sisaDeposit.compareTo(tot) >= 0) {
+                                    tagihanLunas.add(rs.getInt("id"));
+                                    sisaDeposit = sisaDeposit.subtract(tot);
+                                }
+                            }
+                        }
+                    }
+                    if (!tagihanLunas.isEmpty()) {
+                        try (PreparedStatement ps = c.prepareStatement(
+                                "UPDATE tagihan SET status = 'LUNAS', dibayar_pada = NOW() WHERE id = ?")) {
+                            for (int tid : tagihanLunas) {
+                                ps.setInt(1, tid);
+                                ps.addBatch();
+                            }
+                            ps.executeBatch();
+                        }
+                    }
+                }
+
                 String sqlSewa = "UPDATE sewa SET status = 'SELESAI', tgl_keluar_aktual = ?, "
                         + "potongan_deposit = ?, deposit_dikembalikan = ?, catatan_checkout = ? "
                         + "WHERE id = ? AND status IN ('AKTIF', 'PROSES_CHECKOUT')";

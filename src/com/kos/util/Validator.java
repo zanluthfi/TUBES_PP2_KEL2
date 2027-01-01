@@ -31,17 +31,19 @@ public class Validator {
     }
 
     public static boolean isAngkaPositif(String s) {
+        if (s == null) return false;
         try {
-            return Double.parseDouble(s.trim()) > 0;
-        } catch (Exception e) {
+            return new java.math.BigDecimal(s.trim()).compareTo(java.math.BigDecimal.ZERO) > 0;
+        } catch (NumberFormatException e) {
             return false;
         }
     }
 
     public static boolean isAngkaNonNegatif(String s) {
+        if (s == null) return false;
         try {
-            return Double.parseDouble(s.trim()) >= 0;
-        } catch (Exception e) {
+            return new java.math.BigDecimal(s.trim()).compareTo(java.math.BigDecimal.ZERO) >= 0;
+        } catch (NumberFormatException e) {
             return false;
         }
     }

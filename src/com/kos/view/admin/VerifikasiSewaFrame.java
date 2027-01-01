@@ -22,15 +22,19 @@ import javax.swing.SwingUtilities;
 import javax.swing.SwingWorker;
 import javax.swing.table.DefaultTableModel;
 
+import com.kos.dao.KamarDAO;
+import com.kos.dao.KamarDAOImpl;
 import com.kos.dao.SewaDAO;
 import com.kos.dao.SewaDAOImpl;
 import com.kos.dao.TagihanDAO;
 import com.kos.dao.TagihanDAOImpl;
+import com.kos.model.Kamar;
 import com.kos.model.Sewa;
 import com.kos.util.Validator;
 
 public class VerifikasiSewaFrame extends JFrame {
 
+    private final KamarDAO kamarDAO = new KamarDAOImpl();
     private final SewaDAO sewaDAO = new SewaDAOImpl();
     private final TagihanDAO tagihanDAO = new TagihanDAOImpl();
     private List<Sewa> dataSewa = new ArrayList<>();
@@ -216,8 +220,8 @@ public class VerifikasiSewaFrame extends JFrame {
         if (periode == null) {
             return;
         }
-        if (!periode.trim().matches("\\d{4}-\\d{2}")) {
-            tampilError("Format periode harus YYYY-MM.");
+        if (!periode.trim().matches("\\d{4}-(0[1-9]|1[0-2])")) {
+            tampilError("Format periode harus YYYY-MM dengan bulan 01-12.");
             return;
         }
 
@@ -248,13 +252,27 @@ public class VerifikasiSewaFrame extends JFrame {
 
         BigDecimal kerusakan = new BigDecimal(kerusakanStr.trim());
         jalankanTx(() -> {
+            BigDecimal depositAwal = BigDecimal.ZERO;
+            for (Kamar km : kamarDAO.ambilSemua(s.getNomorKamar(), "SEMUA")) {
+                if (km.getId() == s.getKamarId()) {
+                    depositAwal = km.getDeposit();
+                    break;
+                }
+            }
             BigDecimal tunggakan = sewaDAO.hitungTunggakan(s.getId());
+            BigDecimal potongan = kerusakan.add(tunggakan);
             BigDecimal kembali = sewaDAO.selesaiCheckoutTx(
                     s.getId(), s.getKamarId(), LocalDate.now(), kerusakan, catatan.trim());
+            BigDecimal kurang = potongan.subtract(depositAwal);
+            String infoKurang = kurang.compareTo(BigDecimal.ZERO) > 0
+                    ? "\nKekurangan bayar: Rp" + kurang
+                    : "";
             return "Check-out selesai! Kamar kembali KOSONG.\n"
+                    + "Deposit awal: Rp" + depositAwal + "\n"
                     + "Tunggakan: Rp" + tunggakan + "\n"
                     + "Biaya kerusakan: Rp" + kerusakan + "\n"
-                    + "Deposit dikembalikan: Rp" + kembali;
+                    + "Deposit dikembalikan: Rp" + kembali
+                    + infoKurang;
         });
     }
 
