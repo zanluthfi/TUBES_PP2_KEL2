@@ -111,8 +111,8 @@ public class LaporanFrame extends JFrame {
 
     private void muatLaporan() {
         String periode = tfPeriode.getText().trim();
-        if (!periode.isEmpty() && !periode.matches("\\d{4}-\\d{2}")) {
-            JOptionPane.showMessageDialog(this, "Format periode harus YYYY-MM (contoh: 2026-12).",
+        if (!periode.isEmpty() && !periode.matches("\\d{4}-(0[1-9]|1[0-2])")) {
+            JOptionPane.showMessageDialog(this, "Format periode harus YYYY-MM dengan bulan 01-12 (contoh: 2026-12).",
                     "Validasi", JOptionPane.ERROR_MESSAGE);
             return;
         }
